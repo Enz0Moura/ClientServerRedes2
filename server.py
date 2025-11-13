@@ -1,11 +1,13 @@
-import socket
 import json
+import socket
+
 from utils import load_env_file, os
 
 load_env_file()
 
 HOST = os.getenv("HOST")
 PORT = int(os.getenv("PORT"))
+
 
 def handle_request(request: str):
     lines = request.split("\r\n")
