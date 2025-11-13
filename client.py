@@ -1,5 +1,7 @@
-import socket
 import json
+import socket
+from typing import Literal
+
 from utils import load_env_file, os
 
 load_env_file()
@@ -7,7 +9,8 @@ load_env_file()
 HOST = os.getenv("HOST")
 PORT = int(os.getenv("PORT"))
 
-def send_request(method, path, body=None):
+
+def send_request(method: Literal["GET", "POST"], path: str, body=None):
     s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     s.connect((HOST, PORT))
 
@@ -40,6 +43,7 @@ def send_request(method, path, body=None):
     s.close()
 
     return response.decode("utf-8")
+
 
 if __name__ == "__main__":
     print("---- GET /hello ----")
